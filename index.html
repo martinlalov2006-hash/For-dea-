@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Имам един въпрос ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: white;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    button {
+      width: 240px;
+      padding: 18px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+      z-index: 2;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 2.4rem;
+      color: white;
+      display: none;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* ❤️ Сърчица */
+    .heart {
+      position: absolute;
+      top: -20px;
+      font-size: 22px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* 🎉 Конфети */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0.9;
+      animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ТУК СЛОЖИ ИМЕТО -->
+    <h1>Искаш ли да си моята валентинка? 💖</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Да 💘</button>
+      <button id="noBtn">Не 🙈</button>
+    </div>
+
+    <div class="message" id="finalMessage">
+      Хаха, знаех си 😍❤️
+    </div>
+  </div>
+
+  <!-- 🎶 ONLINE РОМАНТИЧНА МУЗИКА -->
+  <audio id="loveMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6d8b87bdb6.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("finalMessage");
+    const music = document.getElementById("loveMusic");
+
+    let yesScale = 1;
+    let noClicks = 0;
+
+    const noTexts = [
+      "Сигурна ли си? 🤨",
+      "Хайде де… 😅",
+      "Хайде, знам че искаш 😏"
+    ];
+
+    // ❌ При „Не“
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      if (navigator.vibrate) {
+        navigator.vibrate(200);
+      }
+
+      yesScale += 0.35;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const moveX = Math.random() * 80 - 40;
+      const moveY = Math.random() * 40 - 20;
+      noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+
+      if (noClicks <= noTexts.length) {
+        noBtn.textContent = noTexts[noClicks - 1];
+      }
+
+      if (noClicks > noTexts.length) {
+        noBtn.classList.add("hidden");
+        yesBtn.style.transform = "scale(3)";
+      }
+    });
+
+    // ✅ При „Да“
+    yesBtn.addEventListener("click", () => {
+      document.querySelector(".buttons").style.display = "none";
+      message.style.display = "block";
+      launchConfetti();
+
+      music.volume = 0.7;
+      music.play();
+    });
+
+    // ❤️ Сърчица
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 18 + 18 + "px";
+      heart.style.animationDuration = Math.random() * 2 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 250);
+
+    // 🎉 Конфети
+    function launchConfetti() {
+      const colors = ["#ff0a54", "#ff477e", "#ff85a1", "#fbb1bd", "#ffffff"];
+
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-10px";
+        confetti.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
